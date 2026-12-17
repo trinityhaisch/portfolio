@@ -263,11 +263,11 @@ export const projects: Project[] = [
 
       { type: 'image', src: '/images/mold_cad.png', caption: 'CAD rendering of the tech deck' },
       { type: 'image', src: '/images/milling_path.png', caption: 'CAM toolpaths for the bottom mold half' },
-      { type: 'image', src: '/images/milling_p2.png', caption: 'Machining aluminum mold half process' },
-      { type: 'image', src: '/images/milling_p1.png', caption: 'Machining aluminum mold half ' },
+      { type: 'image', src: '/images/milling_p2.jpg', caption: 'Machining aluminum mold half process' },
+      { type: 'image', src: '/images/milling_p1.jpg', caption: 'Machining aluminum mold half ' },
       { type: 'image', src: '/images/truck_flow.png', caption: 'Mold flow analysis' },
       { type: 'image', src: '/images/injecting.jpg', caption: 'Molding the parts' },
-      { type: 'image', src: '/images/skate_shoot.jpg', caption: 'Molding the parts' },
+      { type: 'image', src: '/images/skate_shoot.jpg', caption: 'Part in mold' },
 
       { type: 'text', content: "Process: I machined the bottom half of the mold from an aluminum block on the Tormach, using a 1/4 in end mill and a 5° draft tool. The cut took about 3 hours because we wanted a very smooth finish. We molded in ABS with a mold temperature of 180°F, a nozzle at 500°F, and a barrel at 475°F (we kept it a little lower, around 470°F, because the ABS burned at higher settings). Final settings were 10 tons of clamp pressure and a 4 second injection time." },
 
@@ -275,7 +275,7 @@ export const projects: Project[] = [
       { type: 'image', src: '/images/skate_part.png', caption: 'Trucks next to the board' },
 
       { type: 'text', content: "Challenge 2: Getting good shots. Our first shots were too short because the mold stack was not exactly 4 in, which the injection molder requires. We also centered the halves using only the curvature of the parting line, so the mold was constrained on one axis and we had to eyeball the alignment. Shot quality was hard to dial in, with many undershots and overshots. We should have used our flow analysis to find the ideal shot time earlier. Fixes: bringing the stack height to exactly 4 in, settling on a 4 second injection time, raising clamp pressure to 10 tons, and purging old material out of the press." },
-      { type: 'image', src: '/images/skate_parts.png', caption: 'Molding the parts' },
+      { type: 'image', src: '/images/skate_parts.png', caption: 'Filed parts' },
 
       { type: 'text', content: "Challenge 3: Part geometry and ejection. A long flat part is hard to eject and prone to warping, especially when removed from the mold too early, and the ABS overheated and burned at the higher barrel setting. We let each part cool for around 3 minutes and spent about a minute ejecting, which kept the cycle under 5 minutes." },
       { type: 'image', src: '/images/work_in_progess.png', caption: 'Ejecting the parts' },
