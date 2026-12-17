@@ -247,6 +247,47 @@ export const projects: Project[] = [
       { type: 'text', content: "Skills developed. Vacuum forming, silicone mold making, urethane casting, designing for draft and moldability, surface modeling in CAD, material selection under schedule constraints, assembly with sourced components, and cost and production-rate analysis. [TODO: edit to match your own list]" },
     ]
   },
+  {
+    id: 'project-12',
+    title: 'Injection Molded Tech Deck',
+    description: 'Design for Manufacturing: Designing for large batch production with injection molding',
+    image: ['/images/techdeck_final.jpg'],
+    tags: ['DFM', 'Injection Molding', 'CNC Machining', 'CAD'],
+    sections: [
+      { type: 'text', content: "A tech deck designed for high-volume injection molding, with a molded board and press-fit trucks that pop into holes in the deck with no fasteners. This project covers the full path from DFM-driven CAD to CNC-machined aluminum tooling to a molded batch of at least 5 assemblies, sized for a customer target of 1,000 to 10,000 units per month." },
+      { type: 'image', src: '/images/techdeck_final.jpg', caption: 'The finished tech deck' },
+
+      { type: 'text', content: "Objective: Design and manufacture a plastic product with at least 2 parts (1 injection molded) joined by an appropriate plastic joining method, using a 2-sided aluminum mold under a 2 oz shot size, 5° of draft. My partner and I each took one half of the mold: I designed the trucks and milled the bottom half of the mold, and my partner milled the top half and designed the skateboard." },
+      { type: 'image', src: '/images/skate_cad.png', caption: 'CAD rendering of the tech deck' },
+      { type: 'text', content: "Design iterations: We went through three iterations, mostly on the trucks, working out how they attach to the board. We wanted a press fit so you could pop them into the holes in the skateboard, so I tried different geometries that hold firmly without falling out. I originally wanted rolling wheels, but at this scale the geometry for a separate resin-printed wheel that pops onto the truck axle would be very hard to make well. I decided to mold the wheels in as solid plastic instead, which also removed an assembly step." },
+
+      { type: 'image', src: '/images/mold_cad.png', caption: 'CAD rendering of the tech deck' },
+      { type: 'image', src: '/images/milling_path.png', caption: 'CAM toolpaths for the bottom mold half' },
+      { type: 'image', src: '/images/milling_p2.png', caption: 'Machining aluminum mold half process' },
+      { type: 'image', src: '/images/milling_p1.png', caption: 'Machining aluminum mold half ' },
+      { type: 'image', src: '/images/truck_flow.png', caption: 'Mold flow analysis' },
+      { type: 'image', src: '/images/injecting.jpg', caption: 'Molding the parts' },
+      { type: 'image', src: '/images/skate_shoot.jpg', caption: 'Molding the parts' },
+
+      { type: 'text', content: "Process: I machined the bottom half of the mold from an aluminum block on the Tormach, using a 1/4 in end mill and a 5° draft tool. The cut took about 3 hours because we wanted a very smooth finish. We molded in ABS with a mold temperature of 180°F, a nozzle at 500°F, and a barrel at 475°F (we kept it a little lower, around 470°F, because the ABS burned at higher settings). Final settings were 10 tons of clamp pressure and a 4 second injection time." },
+
+      { type: 'text', content: "Challenge 1: Tolerancing and fit. The first parts did not fit together well. I ran another finishing pass on the pierce side with a fine tip and small stepovers, which gave a very smooth surface and let the two pieces fit together better. We also measured shrinkage and as-molded dimensions against CAD: board length was 3.83 in vs 3.84 in in CAD, board width was 1.32 in vs 1.32 in, axle diameter was 0.17 in vs 0.15 in, and wheel diameter was 0.35 in vs 0.32 in. The board dimensions held within about 0.01 in, while the small features (axle and wheel) came out larger than designed, so for production I would adjust those features in the mold." },
+      { type: 'image', src: '/images/skate_part.png', caption: 'Trucks next to the board' },
+
+      { type: 'text', content: "Challenge 2: Getting good shots. Our first shots were too short because the mold stack was not exactly 4 in, which the injection molder requires. We also centered the halves using only the curvature of the parting line, so the mold was constrained on one axis and we had to eyeball the alignment. Shot quality was hard to dial in, with many undershots and overshots. We should have used our flow analysis to find the ideal shot time earlier. Fixes: bringing the stack height to exactly 4 in, settling on a 4 second injection time, raising clamp pressure to 10 tons, and purging old material out of the press." },
+      { type: 'image', src: '/images/skate_parts.png', caption: 'Molding the parts' },
+
+      { type: 'text', content: "Challenge 3: Part geometry and ejection. A long flat part is hard to eject and prone to warping, especially when removed from the mold too early, and the ABS overheated and burned at the higher barrel setting. We let each part cool for around 3 minutes and spent about a minute ejecting, which kept the cycle under 5 minutes." },
+      { type: 'image', src: '/images/work_in_progess.png', caption: 'Ejecting the parts' },
+
+      { type: 'text', content: "Results and design for production. The molded board and trucks fit together as designed, and we produced the required batch of assemblies. If this went to bulk production, I would: (1) add a more aggressive draft angle on the skateboard, since it was difficult to eject, (2) adjust the truck dimensions so they slot into the board more easily, (3) add centering points of contact on the parting face so the halves self-align, and (4) use a smoother curve instead of the harsh slope between the skateboard and the trucks." },
+
+      { type: 'text', content: "Cycle time. Injection took 4 seconds, cooling around 3 minutes, and ejection about a minute, for under 5 minutes per shot. Assembly takes just a few seconds, and would be faster with improved part geometry and shrinkage tolerances. The gates could the thinner to make them easier to snap off and the draft should be more agressive to make ejection faster. " },
+
+      { type: 'text', content: "Skills developed. Design for injection molding (draft, parting line, shrinkage), CAD for press-fit geometry, CNC machining and CAM for aluminum tooling, mold flow analysis, injection molding process tuning (temperature, pressure, shot time), and cycle time and cost analysis." },
+    ]
+  },
+
 
 ]
 
