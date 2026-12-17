@@ -275,10 +275,10 @@ export const projects: Project[] = [
       { type: 'image', src: '/images/skate_part.png', caption: 'Trucks next to the board' },
 
       { type: 'text', content: "Challenge 2: Getting good shots. Our first shots were too short because the mold stack was not exactly 4 in, which the injection molder requires. We also centered the halves using only the curvature of the parting line, so the mold was constrained on one axis and we had to eyeball the alignment. Shot quality was hard to dial in, with many undershots and overshots. We should have used our flow analysis to find the ideal shot time earlier. Fixes: bringing the stack height to exactly 4 in, settling on a 4 second injection time, raising clamp pressure to 10 tons, and purging old material out of the press." },
-      { type: 'image', src: '/images/skate_parts.png', caption: 'Filed parts' },
+      { type: 'image', src: '/images/skate_parts.png', caption: 'Failed parts' },
 
       { type: 'text', content: "Challenge 3: Part geometry and ejection. A long flat part is hard to eject and prone to warping, especially when removed from the mold too early, and the ABS overheated and burned at the higher barrel setting. We let each part cool for around 3 minutes and spent about a minute ejecting, which kept the cycle under 5 minutes." },
-      { type: 'image', src: '/images/work_in_progess.png', caption: 'Ejecting the parts' },
+      { type: 'image', src: '/images/part_eject.png', caption: 'Ejecting the parts' },
 
       { type: 'text', content: "Results and design for production. The molded board and trucks fit together as designed, and we produced the required batch of assemblies. If this went to bulk production, I would: (1) add a more aggressive draft angle on the skateboard, since it was difficult to eject, (2) adjust the truck dimensions so they slot into the board more easily, (3) add centering points of contact on the parting face so the halves self-align, and (4) use a smoother curve instead of the harsh slope between the skateboard and the trucks." },
 
