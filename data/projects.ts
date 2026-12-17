@@ -174,14 +174,120 @@ export const projects: Project[] = [
   },
   {
     id: 'project-10',
-    title: 'Electromagnetic Lamp',
-    description: 'Work in progress',
-    image: ['/images/'],
-    tags: ['Design', 'Electronics','CAD'],
+    title: 'CNC Treasure Box',
+    description: 'A CNC-machined coffin-shaped box for a Guatemalan worry doll, designed to explore design for manufacturing, machining tolerances, and interference-fit assembly.',
+    image: ['/images/final_bottom_coffin.jpg'],
+    tags: ['Design for Manufacturing', 'CAD', 'CAM', 'CNC Machining', 'Tolerancing'],
     sections: [
+      {
+        type: 'text',
+        content: 'OBJECTIVE\nThis project explored the fundamentals of design for manufacturing: applying machining best practices, planning tolerances and fits, and iterating a CAD design into a CAM toolpath and a finished CNC-milled assembly. The result is a small coffin-shaped treasure box for a Guatemalan worry doll, so you can put your worries to rest.\n\nDESIGN REQUIREMENTS\n- Two parts machined from 3 x 3 x 1.25 in aluminum 6061 stock\n- Olin Standard tool library and 2.5-axis milling\n- One-sided machining on the Tormach; no part flipping\n- Maximum target machining time of 30 minutes per part\n- A clearance-fit pocket to hold the treasure\n- The two halves must be held together entirely by a force/interference fit, with no glue, hinge, or fasteners'
+      },
+      { type: 'image', src: '/images/full_cad.png', caption: 'CAD rendering of the coffin-shaped treasure box.' },
+      {
+        type: 'text',
+        content: 'DESIGN CHALLENGES AND DFM DECISIONS\n\nTOLERANCING AND FIT\nThe top and bottom halves needed to align and fit reliably. We selected an RC6 running fit because it is more forgiving than a tighter fit. For the 0.2514 in target diameter, the closest available reamer was 0.2505 in. The hole diameter uses a unilateral tolerance so it cannot be smaller than the pin shaft.\n\nASSEMBLY\nThe halves join without glue or fasteners using one round dowel pin and one diamond locating pin. The round pin locates the parts, while the diamond pin helps prevent binding and over-constraint during assembly.\n\nGEOMETRY AND MATERIAL\nThe internal pocket had to fit the worry doll while preserving the coffin outline and limiting unnecessary material removal. The pocket is 1.8 in long, with a width ranging from 1.4 to 1.6 in. The parts were designed for the specified 6061 aluminum stock and one-sided CNC machining.'
+      },
+      { type: 'image', src: '/images/top_coffin_drawing.png', caption: 'Dimensioned part drawings showing the pocket and pin-fit details of top half.' },
+      { type: 'image', src: '/images/bot_coffin_drawing.png', caption: 'Dimensioned part drawings showing the pocket and pin-fit details of bottom half.' },
+
+      { type: 'image', src: '/images/coffin_cam.png', caption: 'CAM toolpaths generated from the CAD design.' },
+      {
+        type: 'text',
+        content: 'MACHINING AND RESULTS\nThe design was manufactured as two one-sided, 2.5-axis milling operations on a Tormach using the Olin Standard tool library. The bottom part took approximately 39 minutes to machine, exceeding the 30-minute-per-part target. Our overall cycle-time estimate was about 40 minutes of milling, plus approximately 5 minutes for assembly.\n\nThe project met the core design objective of producing a two-part, pin-located treasure box, but the bottom-part machining time did not meet the time constraint. This result highlighted the tradeoff between the pocket geometry, machining strategy, and cycle-time target.'
+      },
+      { type: 'image', src: '/images/bottom_coffin_machining.jpg', caption: 'The CNC machining setup' },
+      {
+        type: 'text',
+        content: 'ASSEMBLY\nThe round dowel pin and diamond locating pin bring the two machined halves together without adhesives or separate fasteners. The combination provides location while reducing the risk of binding that can come from over-constraining both locating features. However, while generating CAM toolpaths I mistakenly drilled a hole too large to secure the diamond pin to so we used two dowel pins instead.'
+      },
+      { type: 'image', src: '/images/exploded_coffin.png', caption: 'Exploded assembly drawing of the two halves and locating pins' },
+      {
+        type: 'text',
+        content: 'SKILLS DEVELOPED\n- Generating CAM toolpaths from CAD\n- Operating a Tormach CNC mill\n- Designing parts for tolerance and fit\n\nCOST ESTIMATE\nThe aluminum material estimate was $30. At a machining rate of $60 per hour, 40 minutes of milling is approximately $40, for an estimated $70 in material and machining before other costs. Assembly is estimated at 5 minutes.\n\nFor comparison, the supplied 3DHub estimates were $15 in PLA and $55 in ABS; finish was not expected to change those estimates.'
+      },
+      { type: 'image', src: '/images/final_coffin.jpg', caption: 'Final CNC-machined treasure box' },
+      { type: 'image', src: '/images/full_coffin.jpg', caption: 'Final CNC-machined treasure box assembled' },
+
     ]
   },
- 
+   {
+    id: 'project-11',
+    title: 'Small Batch Rollerblades',
+    description: 'Design for Manufacturing: Urethane-Cast Wheels and Vacuum-Formed Rollerblades',
+    image: ['/images/rollerblades_final.jpg'],
+    tags: ['DFM', 'Urethane Casting', 'Vacuum Forming', 'CAD'],
+    sections: [
+      { type: 'text', content: "A pair of functional rollerblades designed for small batch manufacturing, combining vacuum-formed ankle supports with urethane-cast wheels made in silicone molds. Built to fit within the course requirements (under 10 parts, within a 10 x 10 x 10 in box), the project covers the full path from CAD to tooling to a skate-ready assembly, along with a cost and production analysis for a target of 5 pairs per day." },
+      { type: 'image', src: '/images/rollerblades_final.jpg', caption: 'The finished rollerblades' },
+
+      { type: 'text', content: "Objective: Design a product that uses a product platform of both cast parts and a vacuum-formed shell, while staying within strict process limits: vacuum-formed shells under 5 in tall, cast parts under 7 in³ with wall thickness between 0.1 and 0.5 in, draft angles on all molds, no 3D-printed parts in the final product, and original CAD only. Two full assemblies were required, one per teammate. Urethane casting bridges prototyping and production, with batches of 100 to 1000 per month achievable, so the design was developed with that scale in mind." },
+      { type: 'image', src: '/images/rollerblades_render.png', caption: 'Rendering of the rollerblade design' },
+
+      { type: 'text', content: "Process: I printed vacuum-form molds in ABS/ASA on the Stratasys, then formed the ankle supports and secured them to a wooden base. For the wheels, I printed the wheel mold and inner wheel pieces, vapor smoothed the mold print for a better surface finish, and poured a silicone mold using Mold Star 16 Fast. I then cast TASK 16 urethane over the inner wheel pieces. Finally, I assembled the straps, wheel frame, and padding." },
+      { type: 'image', src: '/images/rb_parts.png', caption: 'Vaccum form mold and wheel molds' },
+      { type: 'image', src: '/images/wheel_smooth.png', caption: 'Vapor smoothed wheel mold positive' },
+      { type: 'image', src: '/images/wheel_molds.png', caption: 'Silicone mold' },
+      { type: 'image', src: '/images/process.png', caption: 'Casting TASK 16 urethane over the inner wheel pieces' },
+      { type: 'image', src: '/images/half_cast.png', caption: 'Half-cast wheel' },
+      { type: 'image', src: '/images/single_wheel.png', caption: 'Single wheel' },
+
+
+      { type: 'text', content: "Challenge 1: Material selection and cure time. The wheels needed to be 90A hardness, and I originally planned to use Reynolds AM PMC-790. It takes 2 days to fully cure, which did not fit our timeline with multiple wheels to make. I switched to TASK 16, which is softer than the target hardness but still worked well. It can be demolded in about 1.5 hours and fully cures in a day, so we could cast and iterate in a realistic production cycle." },
+
+      { type: 'text', content: "Challenge 2: Assembly with sourced parts. Some components were not manufactured by us, so the assembly required a lot of improvisation. I sourced ratchet straps, velcro straps, and the wheel frame from scrapped rollerblades, built the base out of wood, and machined aluminum brackets to secure the ratchets." },
+      { type: 'image', src: '/images/assembly_rb.png', caption: 'Assembly with salvaged straps and frame, wooden base, and machined aluminum brackets' },
+
+      { type: 'text', content: "Challenge 3: Rigidity of the vacuum-formed plastic. Experimental testing showed that the HIPS plastic was not strong enough to withstand the forces of skating, and the supports broke. If I did this again, I would injection mold the part instead, which would let me vary wall thickness and reinforce the areas that see the most stress." },
+      { type: 'text', content: "Results. We built a pair of rollerblades that met the design requirements. The two main tradeoffs were softer wheels than the 90A target, chosen to hit our timeline, and vacuum-formed supports that were too weak for real skating loads." },
+
+      { type: 'text', content: "Cost analysis (target: 5 pairs per day). Recurring costs come to about $241.05 per day: HIPS plastic (10 sheets) at $150, TASK 16 urethane (1200 g) at $39.40, and solid ASA plastic (210 g) at $51.65. One-time tooling costs total $24.45: Mold Star (382 g) at $16, ASA at ~18% infill (25 g) at $6.15, and acetone (~50 ml) at $2.30. [TODO: add the 3DHub quote comparison and cycle time estimates per operation]" },
+      { type: 'image', src: '/images/BOM_rb.png', caption: 'Bill of materials and cost analysis' },
+
+      { type: 'text', content: "Skills developed. Vacuum forming, silicone mold making, urethane casting, designing for draft and moldability, surface modeling in CAD, material selection under schedule constraints, assembly with sourced components, and cost and production-rate analysis. [TODO: edit to match your own list]" },
+    ]
+  },
+  {
+    id: 'project-12',
+    title: 'Injection Molded Tech Deck',
+    description: 'Design for Manufacturing: Designing for large batch production with injection molding',
+    image: ['/images/techdeck_final.jpg'],
+    tags: ['DFM', 'Injection Molding', 'CNC Machining', 'CAD'],
+    sections: [
+      { type: 'text', content: "A tech deck designed for high-volume injection molding, with a molded board and press-fit trucks that pop into holes in the deck with no fasteners. This project covers the full path from DFM-driven CAD to CNC-machined aluminum tooling to a molded batch of at least 5 assemblies, sized for a customer target of 1,000 to 10,000 units per month." },
+      { type: 'image', src: '/images/techdeck_final.jpg', caption: 'The finished tech deck' },
+
+      { type: 'text', content: "Objective: Design and manufacture a plastic product with at least 2 parts (1 injection molded) joined by an appropriate plastic joining method, using a 2-sided aluminum mold under a 2 oz shot size, 5° of draft. My partner and I each took one half of the mold: I designed the trucks and milled the bottom half of the mold, and my partner milled the top half and designed the skateboard." },
+      { type: 'image', src: '/images/skate_cad.png', caption: 'CAD rendering of the tech deck' },
+      { type: 'text', content: "Design iterations: We went through three iterations, mostly on the trucks, working out how they attach to the board. We wanted a press fit so you could pop them into the holes in the skateboard, so I tried different geometries that hold firmly without falling out. I originally wanted rolling wheels, but at this scale the geometry for a separate resin-printed wheel that pops onto the truck axle would be very hard to make well. I decided to mold the wheels in as solid plastic instead, which also removed an assembly step." },
+
+      { type: 'image', src: '/images/mold_cad.png', caption: 'CAD rendering of the tech deck' },
+      { type: 'image', src: '/images/milling_path.png', caption: 'CAM toolpaths for the bottom mold half' },
+      { type: 'image', src: '/images/milling_p2.png', caption: 'Machining aluminum mold half process' },
+      { type: 'image', src: '/images/milling_p1.png', caption: 'Machining aluminum mold half ' },
+      { type: 'image', src: '/images/truck_flow.png', caption: 'Mold flow analysis' },
+      { type: 'image', src: '/images/injecting.jpg', caption: 'Molding the parts' },
+      { type: 'image', src: '/images/skate_shoot.jpg', caption: 'Molding the parts' },
+
+      { type: 'text', content: "Process: I machined the bottom half of the mold from an aluminum block on the Tormach, using a 1/4 in end mill and a 5° draft tool. The cut took about 3 hours because we wanted a very smooth finish. We molded in ABS with a mold temperature of 180°F, a nozzle at 500°F, and a barrel at 475°F (we kept it a little lower, around 470°F, because the ABS burned at higher settings). Final settings were 10 tons of clamp pressure and a 4 second injection time." },
+
+      { type: 'text', content: "Challenge 1: Tolerancing and fit. The first parts did not fit together well. I ran another finishing pass on the pierce side with a fine tip and small stepovers, which gave a very smooth surface and let the two pieces fit together better. We also measured shrinkage and as-molded dimensions against CAD: board length was 3.83 in vs 3.84 in in CAD, board width was 1.32 in vs 1.32 in, axle diameter was 0.17 in vs 0.15 in, and wheel diameter was 0.35 in vs 0.32 in. The board dimensions held within about 0.01 in, while the small features (axle and wheel) came out larger than designed, so for production I would adjust those features in the mold." },
+      { type: 'image', src: '/images/skate_part.png', caption: 'Trucks next to the board' },
+
+      { type: 'text', content: "Challenge 2: Getting good shots. Our first shots were too short because the mold stack was not exactly 4 in, which the injection molder requires. We also centered the halves using only the curvature of the parting line, so the mold was constrained on one axis and we had to eyeball the alignment. Shot quality was hard to dial in, with many undershots and overshots. We should have used our flow analysis to find the ideal shot time earlier. Fixes: bringing the stack height to exactly 4 in, settling on a 4 second injection time, raising clamp pressure to 10 tons, and purging old material out of the press." },
+      { type: 'image', src: '/images/skate_parts.png', caption: 'Molding the parts' },
+
+      { type: 'text', content: "Challenge 3: Part geometry and ejection. A long flat part is hard to eject and prone to warping, especially when removed from the mold too early, and the ABS overheated and burned at the higher barrel setting. We let each part cool for around 3 minutes and spent about a minute ejecting, which kept the cycle under 5 minutes." },
+      { type: 'image', src: '/images/work_in_progess.png', caption: 'Ejecting the parts' },
+
+      { type: 'text', content: "Results and design for production. The molded board and trucks fit together as designed, and we produced the required batch of assemblies. If this went to bulk production, I would: (1) add a more aggressive draft angle on the skateboard, since it was difficult to eject, (2) adjust the truck dimensions so they slot into the board more easily, (3) add centering points of contact on the parting face so the halves self-align, and (4) use a smoother curve instead of the harsh slope between the skateboard and the trucks." },
+
+      { type: 'text', content: "Cycle time. Injection took 4 seconds, cooling around 3 minutes, and ejection about a minute, for under 5 minutes per shot. Assembly takes just a few seconds, and would be faster with improved part geometry and shrinkage tolerances. The gates could the thinner to make them easier to snap off and the draft should be more agressive to make ejection faster. " },
+
+      { type: 'text', content: "Skills developed. Design for injection molding (draft, parting line, shrinkage), CAD for press-fit geometry, CNC machining and CAM for aluminum tooling, mold flow analysis, injection molding process tuning (temperature, pressure, shot time), and cycle time and cost analysis." },
+    ]
+  },
+
 
 ]
 
